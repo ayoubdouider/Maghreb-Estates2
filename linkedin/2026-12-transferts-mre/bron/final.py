@@ -13,7 +13,7 @@ from gen import (Doc, measure, col_path, W, NB, YEARS, MDH, LABELS,
                  SERIF, SANS, GREEN, GREEN_MID, CREAM, BORDER, MUTED, ACCENT)
 
 TITLE_1 = "Les transferts des MRE"
-TITLE_2 = f"bondissent de 13,2{NB}% en 2026."
+TITLE_2 = "bondissent en 2026."
 SUBTITLE = "Évolution des transferts de fonds de janvier à octobre."
 KICKER = "JANVIER À OCTOBRE 2026"
 GROWTH = f"+13,2{NB}%"
@@ -21,9 +21,9 @@ NOTE_1 = "Les transferts des MRE ne correspondent pas exclusivement"
 NOTE_2 = "à des investissements immobiliers."
 SOURCE = f"Source{NB}: Office des Changes, octobre 2026. Données provisoires."
 
-DESC = ("Les transferts des MRE bondissent de 13,2 % en 2026. Transferts de fonds des Marocains "
+DESC = ("Les transferts des MRE bondissent en 2026. Transferts de fonds des Marocains "
         "résidant à l'étranger, cumul de janvier à octobre, en milliards de dirhams : 2022 : 90,9 ; "
-        "2023 : 96,5 ; 2024 : 101,4 ; 2025 : 103,2 ; 2026 : 116,8. +13,2 % par rapport à 2025, "
+        "2023 : 96,5 ; 2024 : 101,4 ; 2025 : 103,2 ; 2026 : 116,8. +13,2 % par rapport à janvier–octobre 2025, "
         "+25,9 milliards de dirhams par rapport à 2022. Source : Office des Changes, octobre 2026. "
         "Données provisoires.")
 
@@ -54,7 +54,7 @@ def logo_group(d, cx, cy, height, fill, gid="logo"):
 
 
 def final():
-    d = Doc("Les transferts des MRE bondissent de 13,2 % en 2026", DESC, CREAM)
+    d = Doc("Les transferts des MRE bondissent en 2026", DESC, CREAM)
     L, R, C = 80, 1000, 540
 
     # 1 — marque (subtiel, en haut)
@@ -87,14 +87,14 @@ def final():
     cl, cr = (L + C) / 2, (C + R) / 2
     d.line(C, 622, C, 754, BORDER, 2, gid="separateur")
     d.text(cl, 690, GROWTH, 96, ACCENT, wt=500, anchor="middle", ls=-1, gid="variation")
-    d.text(cl, 744, "par rapport à 2025", 28, MUTED, wt=400, anchor="middle", gid="variation-txt")
+    d.text(cl, 744, "par rapport à janvier–octobre 2025", 26, MUTED, wt=400, anchor="middle", gid="variation-txt")
     d.text(cr, 690, "+25,9 milliards", 56, GREEN, wt=500, anchor="middle", gid="ecart")
     d.text(cr, 744, "de dirhams par rapport à 2022", 28, MUTED, wt=400, anchor="middle", gid="ecart-txt")
     d.end()
 
     # 6 — graphique: colonnes proportionnelles depuis zéro
     d.group("graphique", "Graphique en colonnes")
-    d.text(C, 812, "En milliards de dirhams", 26, MUTED, wt=400, anchor="middle", gid="legende-graphique")
+    d.text(C, 812, "En milliards de dirhams — janvier à octobre", 26, MUTED, wt=400, anchor="middle", gid="legende-graphique")
     base, maxh, vmax, n = 1100, 222, max(MDH), len(YEARS)
     slot, bw = (R - L) / n, 108
     for i, (yr, v, lab) in enumerate(zip(YEARS, MDH, LABELS)):
