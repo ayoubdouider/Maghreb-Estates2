@@ -32,14 +32,35 @@ DESC = ("Les transferts des MRE bondissent de 13,2 % en 2026. Transferts de fond
 BAR = "#7d8f78"
 
 
+LOGO_SVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo-creme.svg")
+# Geometrische omtrek van het logo in het Canva-bestand (3000 x 750 pt), gemeten in Chromium.
+LOGO_BBOX = (855.4417, 229.5, 1288.2043, 335.6125)   # x, y, breedte, hoogte
+
+
+def logo_group(d, cx, cy, height, fill, gid="logo"):
+    """Officieel hoofdlogo (Canva-export, wit achtergrondvlak verwijderd) als inline vectorpaden."""
+    import re
+    s = open(LOGO_SVG, encoding="utf-8").read()
+    glyphs = dict(re.findall(r'<g id="(glyph-[^"]+)">\s*<path d="([^"]+)"', s))
+    uses = re.findall(r'<use xlink:href="#(glyph-[^"]+)" x="([\d.\-]+)" y="([\d.\-]+)"/>', s)
+    bx, by, bw, bh = LOGO_BBOX
+    k = height / bh
+    tx, ty = cx - bw * k / 2 - bx * k, cy - height / 2 - by * k
+    d.add(f'<g id="{gid}" data-name="Logo Maghreb Estates" fill="{fill}" '
+          f'transform="translate({tx:.3f} {ty:.3f}) scale({k:.6f})">')
+    for gidx, x, y in uses:
+        d.add(f'<path d="{glyphs[gidx]}" transform="translate({x} {y})"/>')
+    d.add("</g>")
+
+
 def final():
     d = Doc("Les transferts des MRE bondissent de 13,2 % en 2026", DESC, CREAM)
     L, R, C = 80, 1000, 540
 
     # 1 — marque (subtiel, en haut)
     d.group("bandeau", "Bandeau Maghreb Estates")
-    d.rect(0, 0, W, 72, GREEN, gid="bandeau-fond")
-    d.text(C, 47, "Maghreb Estates", 30, CREAM, fam=SERIF, wt=600, anchor="middle", ls=0.3, gid="marque")
+    d.rect(0, 0, W, 76, GREEN, gid="bandeau-fond")
+    logo_group(d, C, 38, 44, CREAM, gid="logo")
     d.end()
 
     # 2 — titre + sous-titre
