@@ -121,7 +121,7 @@ class Doc:
         self.add(f'<path{i} d="{d}" fill="{fill}"/>')
 
     def text(self, x, y, runs, size, fill, fam=SANS, wt=400, st="normal",
-             anchor="start", ls=0, gid=None, tnum=False):
+             anchor="start", ls=0, gid=None, tnum=False, lnum=False):
         """runs: str or list of (text, overrides-dict) for inline tspans."""
         if isinstance(runs, str):
             runs = [(runs, {})]
@@ -131,6 +131,8 @@ class Doc:
             style += f";letter-spacing:{ls}px"
         if tnum:
             style += ";font-variant-numeric:tabular-nums"
+        if lnum:
+            style += ";font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1"
         self.used.add((fam, wt, st))
         a = f' text-anchor="{anchor}"' if anchor != "start" else ""
         inner = []
